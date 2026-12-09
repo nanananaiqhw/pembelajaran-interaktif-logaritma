@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Logaritma 🌸</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pinkBg: '#FFF0F5',
+                        pinkSoft: '#FFE4E1',
+                        pinkBorder: '#FFB6C1',
+                        pinkPrimary: '#FF69B4',
+                        pinkDark: '#DB7093',
+                        pinkDeep: '#C71585',
+                        textMain: '#333333',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF0F5;
+            color: #333333;
+            font-family: 'Poppins', sans-serif;
+            background-image: radial-gradient(#FFB6C1 0.8px, transparent 0.8px), radial-gradient(#FFB6C1 0.8px, #FFF0F5 0.8px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .font-display {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Notasi Matematika yang Rapi */
+        .math-box {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        
+        .log-base {
+            font-size: 0.72em;
+            vertical-align: super;
+            margin-right: 1px;
+            color: #C71585;
+            font-weight: 700;
+        }
+
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.85em;
+            margin: 0 3px;
+        }
+        .frac > span:first-child {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 3px;
+            line-height: 1.1;
+        }
+        .frac > span:last-child {
+            padding: 0 3px;
+            line-height: 1.1;
+        }
+
+        /* Transisi Tab & Accordion */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, padding 0.35s ease;
+        }
+        .accordion-item.open .accordion-body {
+            max-height: 300px;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Custom Scrollbar untuk Navigasi Mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Radio Button Styling */
+        .option-label {
+            transition: all 0.2s ease;
+        }
+        .option-input:checked + .option-label {
+            background-color: #FFE4E1;
+            border-color: #FF69B4;
+            box-shadow: 0 2px 8px rgba(255, 105, 180, 0.2);
+        }
+        .option-input:checked + .option-label .option-badge {
+            background-color: #FF69B4;
+            color: white;
+            border-color: #FF69B4;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Sticky -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-pinkBorder shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 pt-3 pb-2">
+            <!-- Judul Aplikasi -->
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pinkPrimary to-pinkDark flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-square-root-variable text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-lg sm:text-xl text-pinkDeep leading-tight">
+                            MathGlow: Logaritma ✨
+                        </h1>
+                        <p class="text-xs text-gray-500 font-medium">Media Pembelajaran Interaktif SMA</p>
+                    </div>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pinkBg border border-pinkBorder text-xs font-semibold text-pinkDark">
+                    <i class="fa-solid fa-heart text-pinkPrimary"></i> Matematika Fase E / Kelas X
+                </span>
+            </div>
+
+            <!-- Navigasi Tab -->
+            <nav class="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Menu Utama">
+                <button onclick="switchTab('beranda')" id="btn-beranda" class="nav-btn active flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-pinkPrimary text-white shadow-sm">
+                    <i class="fa-solid fa-house-chimney"></i>
+                    <span>Beranda & Tujuan</span>
+                </button>
+                <button onclick="switchTab('materi')" id="btn-materi" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-pinkBg text-pinkDark hover:bg-pinkSoft">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Materi Lengkap</span>
+                </button>
+                <button onclick="switchTab('contoh')" id="btn-contoh" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-pinkBg text-pinkDark hover:bg-pinkSoft">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Contoh Soal</span>
+                </button>
+                <button onclick="switchTab('latihan')" id="btn-latihan" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-pinkBg text-pinkDark hover:bg-pinkSoft">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Latihan (15 Soal)</span>
+                </button>
+                <button onclick="switchTab('refleksi')" id="btn-refleksi" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-pinkBg text-pinkDark hover:bg-pinkSoft">
+                    <i class="fa-solid fa-face-smile-beam"></i>
+                    <span>Refleksi Diri</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: BERANDA & TUJUAN PEMBELAJARAN                      -->
+        <!-- ========================================================= -->
+        <section id="tab-beranda" class="tab-content active space-y-6">
+            <!-- Hero Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-pinkBorder shadow-md relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 w-32 h-32 bg-pinkSoft rounded-full opacity-60 pointer-events-none"></div>
+                <div class="absolute right-12 -bottom-8 w-24 h-24 bg-pinkBg rounded-full opacity-80 pointer-events-none"></div>
+                
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pinkSoft text-pinkDeep text-xs font-bold mb-3">
+                        🌸 Selamat Datang, Sobat Matematika!
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-textMain mb-3 leading-snug">
+                        Menaklukkan Konsep <span class="text-pinkPrimary">Logaritma</span> dengan Mudah & Menyenangkan
+                    </h2>
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                        Pernahkah kamu bertanya-tanya bagaimana cara menghitung skala kekuatan gempa bumi (Skala Richter), tingkat keasaman (pH), atau pertumbuhan bakteri? Semuanya menggunakan konsep <strong>Logaritma</strong>! Yuk, pelajari konsepnya langkah demi langkah di media interaktif ini.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('materi')" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-pinkPrimary to-pinkDark text-white font-semibold text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <span>Mulai Belajar Materi</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="switchTab('latihan')" class="px-5 py-2.5 rounded-2xl bg-pinkBg border border-pinkBorder text-pinkDeep font-semibold text-sm hover:bg-pinkSoft transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-pinkPrimary"></i>
+                            <span>Langsung Uji Kemampuan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tujuan Pembelajaran Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-pinkBorder shadow-sm">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-2xl bg-pinkSoft text-pinkDeep flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-textMain">Tujuan Pembelajaran</h3>
+                        <p class="text-xs text-gray-500">Target kompetensi yang akan kamu kuasai setelah belajar:</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-pinkBg/70 border border-pinkBorder/70 flex items-start gap-3.5 hover:bg-pinkSoft/50 transition-colors">
+                        <span class="w-7 h-7 rounded-full bg-pinkPrimary text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <p class="text-sm text-textMain leading-relaxed">
+                            Menjelaskan <strong>konsep dasar logaritma</strong> sebagai invers (kebalikan) dari bentuk eksponen (perpangkatan).
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pinkBg/70 border border-pinkBorder/70 flex items-start gap-3.5 hover:bg-pinkSoft/50 transition-colors">
+                        <span class="w-7 h-7 rounded-full bg-pinkPrimary text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <p class="text-sm text-textMain leading-relaxed">
+                            Mengidentifikasi <strong>syarat basis dan numerus</strong> agar suatu bentuk logaritma terdefinisi dengan benar.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pinkBg/70 border border-pinkBorder/70 flex items-start gap-3.5 hover:bg-pinkSoft/50 transition-colors">
+                        <span class="w-7 h-7 rounded-full bg-pinkPrimary text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <p class="text-sm text-textMain leading-relaxed">
+                            Menggunakan <strong>sifat-sifat logaritma</strong> untuk menyederhanakan dan menentukan nilai operasi aljabar logaritma.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pinkBg/70 border border-pinkBorder/70 flex items-start gap-3.5 hover:bg-pinkSoft/50 transition-colors">
+                        <span class="w-7 h-7 rounded-full bg-pinkPrimary text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">4</span>
+                        <p class="text-sm text-textMain leading-relaxed">
+                            Menyelesaikan <strong>masalah kontekstual dan persamaan sederhana</strong> yang berkaitan dengan konsep logaritma.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panduan Singkat Penggunaan -->
+            <div class="bg-gradient-to-r from-pinkSoft to-pinkBg rounded-3xl p-5 border border-pinkBorder flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">💡</span>
+                    <p class="text-xs sm:text-sm text-gray-700">
+                        <strong>Tips Belajar:</strong> Pelajari setiap sifat logaritma di menu <em>Materi Lengkap</em>, coba pahami alurnya di <em>Contoh Soal</em>, lalu kerjakan <em>15 Latihan Soal</em> untuk mengukur pemahamanmu!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: MATERI LENGKAP                                     -->
+        <!-- ========================================================= -->
+        <section id="tab-materi" class="tab-content space-y-6">
+            <!-- Konsep Dasar Logaritma -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-pinkBorder shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-xl bg-pinkPrimary text-white text-xs font-bold">Bagian 1</span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl text-textMain">Pengertian Logaritma</h2>
+                </div>
+                
+                <p class="text-sm sm:text-base text-gray-700 leading-relaxed mb-5">
+                    <strong>Logaritma</strong> adalah operasi matematika yang merupakan kebalikan (invers) dari eksponen atau pemangkatan. Jika diketahui bentuk pangkat, maka kita dapat mengubahnya menjadi bentuk logaritma:
+                </p>
+
+                <!-- Kotak Rumus Utama -->
+                <div class="bg-gradient-to-r from-pinkBg via-pinkSoft to-pinkBg border-2 border-pinkPrimary rounded-2xl p-5 text-center my-4 shadow-inner">
+                    <div class="math-box text-xl sm:text-2xl text-pinkDeep flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+                        <span class="bg-white px-4 py-2 rounded-xl border border-pinkBorder shadow-sm">a<sup>c</sup> = b</span>
+                        <span class="text-pinkPrimary"><i class="fa-solid fa-arrows-left-right"></i></span>
+                        <span class="bg-white px-4 py-2 rounded-xl border border-pinkBorder shadow-sm"><span class="log-base">a</span>log b = c</span>
+                    </div>
+                </div>
+
+                <!-- Keterangan & Syarat -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                    <div class="p-4 rounded-2xl bg-pinkBg border border-pinkBorder">
+                        <div class="font-display font-bold text-pinkDeep text-base mb-1">a = Basis (Bilangan Pokok)</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            <strong>Syarat Wajib:</strong> <span class="font-semibold text-pinkDeep">a &gt; 0</span> dan <span class="font-semibold text-pinkDeep">a &ne; 1</span>.<br>
+                            <em>Catatan:</em> Jika basis bernilai 10, biasanya tidak ditulis (contoh: <span class="log-base">10</span>log 100 ditulis <strong>log 100</strong>).
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pinkBg border border-pinkBorder">
+                        <div class="font-display font-bold text-pinkDeep text-base mb-1">b = Numerus</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Bilangan yang dicari nilai logaritmanya.<br>
+                            <strong>Syarat Wajib:</strong> <span class="font-semibold text-pinkDeep">b &gt; 0</span> (numerus harus selalu bernilai positif).
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pinkBg border border-pinkBorder">
+                        <div class="font-display font-bold text-pinkDeep text-base mb-1">c = Hasil Logaritma</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Merupakan nilai pangkat dari basis <em>a</em> agar menghasilkan bilangan <em>b</em>. Nilainya boleh positif, nol, maupun negatif.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mini Ilustrasi Konversi -->
+                <div class="mt-5 p-4 rounded-2xl bg-pinkSoft/60 border border-pinkBorder flex flex-col sm:flex-row items-center justify-around gap-3 text-sm">
+                    <div class="font-medium text-gray-700">Contoh Konversi Cepat:</div>
+                    <div class="math-box bg-white px-3.5 py-1.5 rounded-xl border border-pinkBorder text-pinkDeep">
+                        2<sup>3</sup> = 8 &nbsp;&hArr;&nbsp; <span class="log-base">2</span>log 8 = 3
+                    </div>
+                    <div class="math-box bg-white px-3.5 py-1.5 rounded-xl border border-pinkBorder text-pinkDeep">
+                        5<sup>2</sup> = 25 &nbsp;&hArr;&nbsp; <span class="log-base">5</span>log 25 = 2
+                    </div>
+                    <div class="math-box bg-white px-3.5 py-1.5 rounded-xl border border-pinkBorder text-pinkDeep">
+                        3<sup>-2</sup> = <span class="frac"><span>1</span><span>9</span></span> &nbsp;&hArr;&nbsp; <span class="log-base">3</span>log <span class="frac"><span>1</span><span>9</span></span> = -2
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 Sifat Dasar Logaritma (Accordion Interaktif) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-pinkBorder shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-xl bg-pinkPrimary text-white text-xs font-bold">Bagian 2</span>
+                        <div>
+                            <h2 class="font-display font-bold text-xl sm:text-2xl text-textMain">8 Sifat Dasar Logaritma</h2>
+                            <p class="text-xs text-gray-500">Klik kartu sifat di bawah untuk melihat penjelasan dan contoh singkatnya!</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleAllAccordions()" id="btn-toggle-all" class="self-start sm:self-auto px-3.5 py-1.5 rounded-xl bg-pinkBg border border-pinkBorder text-xs font-semibold text-pinkDeep hover:bg-pinkSoft transition-all">
+                        Buka Semua Kartu
+                    </button>
+                </div>
+
+                <p class="text-xs text-gray-500 italic mb-4">
+                    *Berlaku untuk syarat basis dan numerus terpenuhi: a &gt; 0, a &ne; 1, b &gt; 0, dan c &gt; 0.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="sifat-container">
+                    <!-- Diisi via JS agar kode bersih & terstruktur -->
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="switchTab('contoh')" class="px-5 py-2.5 rounded-2xl bg-pinkPrimary text-white font-semibold text-sm shadow-md hover:bg-pinkDark transition-all flex items-center gap-2">
+                    <span>Lanjut ke Contoh Soal</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: CONTOH SOAL & PEMBAHASAN                           -->
+        <!-- ========================================================= -->
+        <section id="tab-contoh" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-pinkBorder shadow-sm">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-textMain mb-1">Contoh Soal & Pembahasan Interaktif 💡</h2>
+                <p class="text-sm text-gray-600">Coba kerjakan dulu di kertas coretanmu, lalu klik tombol <strong>Lihat Pembahasan</strong> untuk mencocokkan langkahnya!</p>
+            </div>
+
+            <!-- Contoh Soal 1 -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-pinkBorder shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-pinkSoft text-pinkDeep text-xs font-bold">Level 1: Konsep Dasar</span>
+                    <span class="text-xs text-gray-400 font-medium">Sifat Identitas & Pangkat</span>
+                </div>
+                <div class="text-base sm:text-lg font-medium text-textMain">
+                    Tentukan nilai dari: &nbsp;
+                    <span class="math-box bg-pinkBg px-3 py-1 rounded-xl border border-pinkBorder inline-block mt-1 sm:mt-0">
+                        <span class="log-base">2</span>log 32 + <span class="log-base">3</span>log 81 &minus; <span class="log-base">5</span>log 1
+                    </span>
+                </div>
+                <div>
+                    <button onclick="togglePembahasan('pemb-1', this)" class="px-4 py-2 rounded-xl bg-pinkPrimary text-white text-xs sm:text-sm font-semibold hover:bg-pinkDark transition-all flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Lihat Pembahasan</span>
+                    </button>
+                </div>
+                <div id="pemb-1" class="hidden bg-pinkBg/80 rounded-2xl p-4 sm:p-5 border border-pinkBorder space-y-2 text-sm">
+                    <div class="font-bold text-pinkDeep mb-1"><i class="fa-solid fa-check-circle"></i> Langkah Penyelesaian:</div>
+                    <p>Ubah masing-masing numerus menjadi bentuk bilangan berpangkat sesuai basisnya:</p>
+                    <ul class="list-disc list-inside space-y-1.5 ml-1 math-box text-gray-800">
+                        <li><span class="log-base">2</span>log 32 = <span class="log-base">2</span>log (2<sup>5</sup>) = 5 &middot; <span class="log-base">2</span>log 2 = 5(1) = <strong>5</strong></li>
+                        <li><span class="log-base">3</span>log 81 = <span class="log-base">3</span>log (3<sup>4</sup>) = 4 &middot; <span class="log-base">3</span>log 3 = 4(1) = <strong>4</strong></li>
+                        <li><span class="log-base">5</span>log 1 = <strong>0</strong> <em>(ingat: logaritma dari 1 selalu 0)</em></li>
+                    </ul>
+                    <div class="pt-2 border-t border-pinkBorder font-bold text-pinkDeep">
+                        Hasil Akhir = 5 + 4 &minus; 0 = <span class="bg-white px-2.5 py-0.5 rounded-lg border border-pinkPrimary">9</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contoh Soal 2 -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-pinkBorder shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-pinkSoft text-pinkDeep text-xs font-bold">Level 2: Sifat Penjumlahan & Pengurangan</span>
+                    <span class="text-xs text-gray-400 font-medium">Basis Sama</span>
+                </div>
+                <div class="text-base sm:text-lg font-medium text-textMain">
+                    Sederhanakan dan tentukan nilai dari: &nbsp;
+                    <span class="math-box bg-pinkBg px-3 py-1 rounded-xl border border-pinkBorder inline-block mt-1 sm:mt-0">
+                        <span class="log-base">2</span>log 24 + <span class="log-base">2</span>log 6 &minus; <span class="log-base">2</span>log 9
+                    </span>
+                </div>
+                <div>
+                    <button onclick="togglePembahasan('pemb-2', this)" class="px-4 py-2 rounded-xl bg-pinkPrimary text-white text-xs sm:text-sm font-semibold hover:bg-pinkDark transition-all flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Lihat Pembahasan</span>
+                    </button>
+                </div>
+                <div id="pemb-2" class="hidden bg-pinkBg/80 rounded-2xl p-4 sm:p-5 border border-pinkBorder space-y-2 text-sm">
+                    <div class="font-bold text-pinkDeep mb-1"><i class="fa-solid fa-check-circle"></i> Langkah Penyelesaian:</div>
+                    <p>Karena semua memiliki basis yang sama yaitu <strong>2</strong>, gunakan sifat penjumlahan (menjadi perkalian) dan pengurangan (menjadi pembagian):</p>
+                    <div class="math-box bg-white p-3 rounded-xl border border-pinkBorder space-y-2 text-gray-800">
+                        <div>= <span class="log-base">2</span>log <span class="frac"><span>24 &times; 6</span><span>9</span></span></div>
+                        <div>= <span class="log-base">2</span>log <span class="frac"><span>144</span><span>9</span></span></div>
+                        <div>= <span class="log-base">2</span>log 16</div>
+                        <div>= <span class="log-base">2</span>log (2<sup>4</sup>) = <strong>4</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contoh Soal 3 -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-pinkBorder shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-pinkSoft text-pinkDeep text-xs font-bold">Level 3: Manipulasi Aljabar Logaritma</span>
+                    <span class="text-xs text-gray-400 font-medium">Pemfaktoran Numerus</span>
+                </div>
+                <div class="text-base sm:text-lg font-medium text-textMain leading-relaxed">
+                    Diketahui <span class="math-box text-pinkDeep"><span class="log-base">2</span>log 3 = p</span> dan <span class="math-box text-pinkDeep"><span class="log-base">2</span>log 5 = q</span>. Nyatakan nilai dari <span class="math-box bg-pinkBg px-2.5 py-0.5 rounded-lg border border-pinkBorder"><span class="log-base">2</span>log 45</span> dalam variabel <em>p</em> dan <em>q</em>!
+                </div>
+                <div>
+                    <button onclick="togglePembahasan('pemb-3', this)" class="px-4 py-2 rounded-xl bg-pinkPrimary text-white text-xs sm:text-sm font-semibold hover:bg-pinkDark transition-all flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Lihat Pembahasan</span>
+                    </button>
+                </div>
+                <div id="pemb-3" class="hidden bg-pinkBg/80 rounded-2xl p-4 sm:p-5 border border-pinkBorder space-y-2 text-sm">
+                    <div class="font-bold text-pinkDeep mb-1"><i class="fa-solid fa-check-circle"></i> Langkah Penyelesaian:</div>
+                    <p>Ubah bilangan <strong>45</strong> menjadi perkalian faktor prima yang memuat angka 3 dan 5, yaitu <strong>45 = 9 &times; 5 = 3<sup>2</sup> &times; 5</strong>:</p>
+                    <div class="math-box bg-white p-3 rounded-xl border border-pinkBorder space-y-2 text-gray-800">
+                        <div><span class="log-base">2</span>log 45 = <span class="log-base">2</span>log (3<sup>2</sup> &times; 5)</div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <span class="log-base">2</span>log (3<sup>2</sup>) + <span class="log-base">2</span>log 5</div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 2 &middot; (<span class="log-base">2</span>log 3) + <span class="log-base">2</span>log 5</div>
+                        <div class="text-pinkDeep">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <strong>2p + q</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="switchTab('latihan')" class="px-5 py-2.5 rounded-2xl bg-pinkPrimary text-white font-semibold text-sm shadow-md hover:bg-pinkDark transition-all flex items-center gap-2">
+                    <span>Mulai Latihan 15 Soal</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: LATIHAN SOAL (15 SOAL INTERAKTIF)                  -->
+        <!-- ========================================================= -->
+        <section id="tab-latihan" class="tab-content space-y-6">
+            <!-- Header & Kontrol Mode Kuis -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-pinkBorder shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-textMain">Latihan Soal Interaktif (15 Soal) ✍️</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">Pilih jawaban yang paling tepat (A–E). Klik <strong>Periksa Jawaban</strong> setelah selesai untuk melihat skor dan pembahasan!</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="progress-badge" class="px-3.5 py-1.5 rounded-xl bg-pinkBg border border-pinkBorder text-xs font-bold text-pinkDeep">
+                            Terjawab: 0 / 15
+                        </span>
+                        <div class="inline-flex rounded-xl bg-pinkBg p-1 border border-pinkBorder">
+                            <button onclick="setQuizViewMode('single')" id="mode-single" class="px-3 py-1 rounded-lg text-xs font-semibold bg-pinkPrimary text-white transition-all">
+                                Per Soal
+                            </button>
+                            <button onclick="setQuizViewMode('all')" id="mode-all" class="px-3 py-1 rounded-lg text-xs font-semibold text-pinkDark hover:text-pinkDeep transition-all">
+                                Semua Soal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigasi Nomor Soal (1 - 15) -->
+                <div class="mt-4 pt-4 border-t border-pinkBorder/60">
+                    <div class="text-xs font-semibold text-gray-500 mb-2">Navigasi Nomor Soal:</div>
+                    <div id="quiz-number-grid" class="grid grid-cols-5 sm:grid-cols-15 gap-1.5">
+                        <!-- Tombol nomor 1-15 dirender oleh JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Hasil Skor (Muncul setelah Submit) -->
+            <div id="quiz-result-panel" class="hidden bg-white rounded-3xl p-6 sm:p-8 border-2 border-pinkPrimary shadow-lg text-center space-y-4">
+                <div id="result-emoji" class="text-5xl">🎉</div>
+                <h3 class="font-display font-bold text-2xl text-textMain">Hasil Latihan Logaritma Kamu</h3>
+                <div class="inline-flex items-center justify-center gap-6 bg-pinkBg px-8 py-4 rounded-2xl border border-pinkBorder">
+                    <div>
+                        <div class="text-xs text-gray-500 font-semibold uppercase">Skor Akhir</div>
+                        <div id="result-score" class="font-display font-bold text-4xl text-pinkDeep">0</div>
+                    </div>
+                    <div class="h-10 w-px bg-pinkBorder"></div>
+                    <div>
+                        <div class="text-xs text-gray-500 font-semibold uppercase">Benar</div>
+                        <div id="result-correct" class="font-display font-bold text-2xl text-emerald-600">0 / 15</div>
+                    </div>
+                </div>
+                <p id="result-message" class="text-sm sm:text-base text-gray-700 max-w-xl mx-auto font-medium"></p>
+                <div class="pt-2 flex flex-wrap justify-center gap-3">
+                    <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-2xl bg-pinkPrimary text-white font-semibold text-sm shadow-md hover:bg-pinkDark transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Ulangi Kuis</span>
+                    </button>
+                    <button onclick="switchTab('refleksi')" class="px-5 py-2.5 rounded-2xl bg-pinkBg border border-pinkBorder text-pinkDeep font-semibold text-sm hover:bg-pinkSoft transition-all flex items-center gap-2">
+                        <span>Isi Refleksi Diri</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Container Soal -->
+            <div id="quiz-questions-container" class="space-y-5">
+                <!-- Soal-soal dirender oleh JS -->
+            </div>
+
+            <!-- Navigasi Bawah & Tombol Submit -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-pinkBorder shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div id="single-nav-controls" class="flex items-center gap-2">
+                    <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2 rounded-xl bg-pinkBg border border-pinkBorder text-pinkDeep text-sm font-semibold hover:bg-pinkSoft disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> Sebelumnya
+                    </button>
+                    <button onclick="nextQuestion()" id="btn-next-q" class="px-4 py-2 rounded-xl bg-pinkBg border border-pinkBorder text-pinkDeep text-sm font-semibold hover:bg-pinkSoft disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                        Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 ml-auto">
+                    <button onclick="submitQuiz()" id="btn-submit-quiz" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-pinkPrimary to-pinkDeep text-white font-bold text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Periksa Jawaban / Selesai</span>
+                    </button>
+                    <button onclick="resetQuiz()" id="btn-reset-bottom" class="hidden px-5 py-2.5 rounded-2xl bg-pinkBg border border-pinkBorder text-pinkDeep font-semibold text-sm hover:bg-pinkSoft transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Ulangi Kuis</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 5: REFLEKSI DIRI                                      -->
+        <!-- ========================================================= -->
+        <section id="tab-refleksi" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-pinkBorder shadow-sm space-y-6">
+                <div>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl text-textMain mb-1">Refleksi Pembelajaran Diri 🌸</h2>
+                    <p class="text-sm text-gray-600">Luangkan waktu sejenak untuk mengevaluasi proses belajarmu hari ini. Hasil ringkasan dapat kamu screenshot untuk dilaporkan kepada guru!</p>
+                </div>
+
+                <!-- Input Nama & Kelas (Opsional untuk Screenshot) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ref-nama" class="block text-xs font-bold text-pinkDeep mb-1.5">Nama Lengkap</label>
+                        <input type="text" id="ref-nama" placeholder="Contoh: Nabila Putri" class="w-full px-4 py-2.5 rounded-xl bg-pinkBg/60 border border-pinkBorder text-sm focus:outline-none focus:border-pinkPrimary focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label for="ref-kelas" class="block text-xs font-bold text-pinkDeep mb-1.5">Kelas</label>
+                        <input type="text" id="ref-kelas" placeholder="Contoh: X MIPA 2" class="w-full px-4 py-2.5 rounded-xl bg-pinkBg/60 border border-pinkBorder text-sm focus:outline-none focus:border-pinkPrimary focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <!-- Pilihan Emotikon Perasaan -->
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-3">1. Bagaimana perasaan dan tingkat pemahamanmu setelah mempelajari Logaritma hari ini?</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <button type="button" onclick="selectMood(this, '😍 Sangat Paham & Senang')" class="mood-btn p-4 rounded-2xl bg-pinkBg border-2 border-pinkBorder hover:border-pinkPrimary text-center transition-all flex flex-col items-center gap-1.5">
+                            <span class="text-3xl">😍</span>
+                            <span class="text-xs font-bold text-textMain">Sangat Paham</span>
+                        </button>
+                        <button type="button" onclick="selectMood(this, '🙂 Cukup Paham')" class="mood-btn p-4 rounded-2xl bg-pinkBg border-2 border-pinkBorder hover:border-pinkPrimary text-center transition-all flex flex-col items-center gap-1.5">
+                            <span class="text-3xl">🙂</span>
+                            <span class="text-xs font-bold text-textMain">Cukup Paham</span>
+                        </button>
+                        <button type="button" onclick="selectMood(this, '🤔 Masih Sedikit Bingung')" class="mood-btn p-4 rounded-2xl bg-pinkBg border-2 border-pinkBorder hover:border-pinkPrimary text-center transition-all flex flex-col items-center gap-1.5">
+                            <span class="text-3xl">🤔</span>
+                            <span class="text-xs font-bold text-textMain">Masih Bingung</span>
+                        </button>
+                        <button type="button" onclick="selectMood(this, '😵 Butuh Penjelasan Ulang')" class="mood-btn p-4 rounded-2xl bg-pinkBg border-2 border-pinkBorder hover:border-pinkPrimary text-center transition-all flex flex-col items-center gap-1.5">
+                            <span class="text-3xl">😵</span>
+                            <span class="text-xs font-bold text-textMain">Butuh Penjelasan Ulang</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Pertanyaan Refleksi -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="ref-q1" class="block text-sm font-bold text-textMain mb-1.5">
+                            2. Sifat logaritma mana yang menurutmu paling mudah diingat? Mengapa?
+                        </label>
+                        <textarea id="ref-q1" rows="2" placeholder="Tuliskan jawabanmu di sini..." class="w-full px-4 py-2.5 rounded-2xl bg-pinkBg/60 border border-pinkBorder text-sm focus:outline-none focus:border-pinkPrimary focus:bg-white transition-all"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="ref-q2" class="block text-sm font-bold text-textMain mb-1.5">
+                            3. Pada bagian materi atau latihan soal nomor berapa kamu merasa paling tertantang/kesulitan?
+                        </label>
+                        <textarea id="ref-q2" rows="2" placeholder="Tuliskan jawabanmu di sini..." class="w-full px-4 py-2.5 rounded-2xl bg-pinkBg/60 border border-pinkBorder text-sm focus:outline-none focus:border-pinkPrimary focus:bg-white transition-all"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="ref-q3" class="block text-sm font-bold text-textMain mb-1.5">
+                            4. Tuliskan satu kesimpulan atau hal baru yang kamu pelajari hari ini dengan bahasamu sendiri!
+                        </label>
+                        <textarea id="ref-q3" rows="2" placeholder="Tuliskan kesimpulan singkatmu..." class="w-full px-4 py-2.5 rounded-2xl bg-pinkBg/60 border border-pinkBorder text-sm focus:outline-none focus:border-pinkPrimary focus:bg-white transition-all"></textarea>
+                    </div>
+                </div>
+
+                <!-- Tombol Generate Ringkasan -->
+                <div class="pt-2">
+                    <button onclick="generateReflectionSummary()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-pinkPrimary to-pinkDark text-white font-bold text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Tampilkan Ringkasan Refleksi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Hasil Ringkasan Siap Screenshot -->
+            <div id="reflection-summary-card" class="hidden bg-white rounded-3xl p-6 sm:p-8 border-4 border-pinkPrimary shadow-xl relative overflow-hidden">
+                <div class="bg-gradient-to-r from-pinkPrimary to-pinkDark text-white -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 px-6 py-4 mb-6 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-certificate text-xl"></i>
+                        <span class="font-display font-bold text-base sm:text-lg">Kartu Refleksi Belajar — Logaritma</span>
+                    </div>
+                    <span id="summary-date" class="text-xs bg-white/20 px-2.5 py-1 rounded-lg font-medium"></span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 bg-pinkBg p-4 rounded-2xl border border-pinkBorder">
+                    <div>
+                        <span class="text-[11px] text-gray-500 uppercase font-bold block">Nama Siswa</span>
+                        <span id="sum-nama" class="text-sm font-bold text-textMain">-</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-gray-500 uppercase font-bold block">Kelas</span>
+                        <span id="sum-kelas" class="text-sm font-bold text-textMain">-</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-gray-500 uppercase font-bold block">Skor Latihan</span>
+                        <span id="sum-skor" class="text-sm font-bold text-pinkDeep">Belum dikerjakan</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3.5 text-sm">
+                    <div class="p-3.5 rounded-2xl bg-pinkSoft/50 border border-pinkBorder">
+                        <span class="text-xs font-bold text-pinkDeep block mb-0.5">Perasaan & Tingkat Pemahaman:</span>
+                        <span id="sum-mood" class="font-semibold text-textMain">-</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-pinkBg/60 border border-pinkBorder">
+                        <span class="text-xs font-bold text-pinkDeep block mb-0.5">Sifat yang Paling Mudah Diingat:</span>
+                        <p id="sum-q1" class="text-gray-700">-</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-pinkBg/60 border border-pinkBorder">
+                        <span class="text-xs font-bold text-pinkDeep block mb-0.5">Bagian yang Paling Menantang:</span>
+                        <p id="sum-q2" class="text-gray-700">-</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-pinkBg/60 border border-pinkBorder">
+                        <span class="text-xs font-bold text-pinkDeep block mb-0.5">Kesimpulan Hari Ini:</span>
+                        <p id="sum-q3" class="text-gray-700">-</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-pinkBorder flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+                    <span>📸 Silakan <strong>screenshot</strong> kartu ini sebagai bukti refleksi belajarmu!</span>
+                    <button onclick="copyReflectionText()" class="px-4 py-2 rounded-xl bg-pinkBg border border-pinkBorder text-pinkDeep font-semibold hover:bg-pinkSoft transition-all flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-btn-text">Salin Teks Ringkasan</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast-msg" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-gray-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 max-w-xs sm:max-w-sm">
+        <i class="fa-solid fa-circle-info text-pinkPrimary text-base"></i>
+        <span id="toast-text">Pesan notifikasi</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white/80 border-t border-pinkBorder py-4 text-center text-xs text-gray-500 mt-10">
+        <p>Dibuat dengan <i class="fa-solid fa-heart text-pinkPrimary"></i> untuk Pembelajaran Matematika SMA — Materi Logaritma</p>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIKA INTERAKTIF                              -->
+    <!-- ========================================================= -->
+    <script>
+        // --- 1. DATA 8 SIFAT LOGARITMA ---
+        const sifatLogaritma = [
+            {
+                no: 1,
+                judul: "Sifat Identitas",
+                rumus: `<span class="log-base">a</span>log a = 1 &nbsp;&nbsp;|&nbsp;&nbsp; <span class="log-base">a</span>log 1 = 0`,
+                penjelasan: "Jika basis dan numerus sama, hasilnya selalu 1. Sedangkan logaritma dari 1 dengan basis berapa pun selalu 0 (karena a⁰ = 1).",
+                contoh: `<span class="log-base">7</span>log 7 = 1 &nbsp;dan&nbsp; <span class="log-base">5</span>log 1 = 0`
+            },
+            {
+                no: 2,
+                judul: "Sifat Penjumlahan (Perkalian Numerus)",
+                rumus: `<span class="log-base">a</span>log (b &times; c) = <span class="log-base">a</span>log b + <span class="log-base">a</span>log c`,
+                penjelasan: "Penjumlahan dua logaritma dengan basis yang sama dapat digabung menjadi satu logaritma dengan mengalikan numerusnya.",
+                contoh: `<span class="log-base">2</span>log 4 + <span class="log-base">2</span>log 8 = <span class="log-base">2</span>log (4 &times; 8) = <span class="log-base">2</span>log 32 = 5`
+            },
+            {
+                no: 3,
+                judul: "Sifat Pengurangan (Pembagian Numerus)",
+                rumus: `<span class="log-base">a</span>log <span class="frac"><span>b</span><span>c</span></span> = <span class="log-base">a</span>log b &minus; <span class="log-base">a</span>log c`,
+                penjelasan: "Pengurangan dua logaritma dengan basis yang sama dapat digabung menjadi satu logaritma dengan membagi numerusnya.",
+                contoh: `<span class="log-base">3</span>log 54 &minus; <span class="log-base">3</span>log 2 = <span class="log-base">3</span>log (<span class="frac"><span>54</span><span>2</span></span>) = <span class="log-base">3</span>log 27 = 3`
+            },
+            {
+                no: 4,
+                judul: "Sifat Perpangkatan Numerus",
+                rumus: `<span class="log-base">a</span>log (b<sup>n</sup>) = n &middot; <span class="log-base">a</span>log b`,
+                penjelasan: "Pangkat pada numerus dapat dipindahkan ke depan menjadi faktor pengali logaritma.",
+                contoh: `<span class="log-base">2</span>log (8<sup>4</sup>) = 4 &middot; <span class="log-base">2</span>log 8 = 4 &middot; 3 = 12`
+            },
+            {
+                no: 5,
+                judul: "Sifat Perpangkatan Basis & Numerus",
+                rumus: `<span class="log-base">a<sup>m</sup></span>log (b<sup>n</sup>) = <span class="frac"><span>n</span><span>m</span></span> &middot; <span class="log-base">a</span>log b`,
+                penjelasan: "Jika basis berpangkat m dan numerus berpangkat n, keduanya turun ke depan membentuk pecahan n/m.",
+                contoh: `<span class="log-base">8</span>log 32 = <span class="log-base">2<sup>3</sup></span>log (2<sup>5</sup>) = <span class="frac"><span>5</span><span>3</span></span> &middot; <span class="log-base">2</span>log 2 = <span class="frac"><span>5</span><span>3</span></span>`
+            },
+            {
+                no: 6,
+                judul: "Sifat Perubahan Basis",
+                rumus: `<span class="log-base">a</span>log b = <span class="frac"><span><span class="log-base">p</span>log b</span><span><span class="log-base">p</span>log a</span></span> = <span class="frac"><span>1</span><span><span class="log-base">b</span>log a</span></span>`,
+                penjelasan: "Basis logaritma dapat diubah menjadi basis baru p, atau dibalik posisinya dengan numerus menjadi bentuk pecahan 1 per.",
+                contoh: `<span class="log-base">8</span>log 2 = <span class="frac"><span>1</span><span><span class="log-base">2</span>log 8</span></span> = <span class="frac"><span>1</span><span>3</span></span>`
+            },
+            {
+                no: 7,
+                judul: "Sifat Perkalian Berantai",
+                rumus: `<span class="log-base">a</span>log b &middot; <span class="log-base">b</span>log c = <span class="log-base">a</span>log c`,
+                penjelasan: "Jika numerus pada logaritma pertama sama dengan basis pada logaritma kedua, keduanya saling menyederhanakan.",
+                contoh: `<span class="log-base">2</span>log 5 &middot; <span class="log-base">5</span>log 8 = <span class="log-base">2</span>log 8 = 3`
+            },
+            {
+                no: 8,
+                judul: "Sifat Eksponen Logaritma",
+                rumus: `a<sup><span class="log-base">a</span>log b</sup> = b`,
+                penjelasan: "Jika suatu bilangan dipangkatkan dengan logaritma yang memiliki basis yang sama dengan bilangan tersebut, hasilnya adalah numerusnya.",
+                contoh: `5<sup><span class="log-base">5</span>log 12</sup> = 12`
+            }
+        ];
+
+        // --- 2. DATA 15 SOAL LATIHAN ---
+        const quizQuestions = [
+            {
+                q: `Bentuk logaritma yang tepat dari perpangkatan <strong>3<sup>4</sup> = 81</strong> adalah...`,
+                options: [
+                    `<span class="log-base">4</span>log 81 = 3`,
+                    `<span class="log-base">3</span>log 81 = 4`,
+                    `<span class="log-base">81</span>log 3 = 4`,
+                    `<span class="log-base">3</span>log 4 = 81`,
+                    `<span class="log-base">4</span>log 3 = 81`
+                ],
+                answer: 1, // B
+                explanation: `Berdasarkan definisi a<sup>c</sup> = b &hArr; <span class="log-base">a</span>log b = c, maka 3<sup>4</sup> = 81 menjadi <span class="log-base">3</span>log 81 = 4.`
+            },
+            {
+                q: `Nilai dari <span class="log-base">5</span>log 125 adalah...`,
+                options: [`2`, `3`, `4`, `5`, `25`],
+                answer: 1, // B
+                explanation: `Karena 5<sup>3</sup> = 125, maka <span class="log-base">5</span>log 125 = <span class="log-base">5</span>log (5<sup>3</sup>) = 3.`
+            },
+            {
+                q: `Hasil dari <span class="log-base">2</span>log 16 + <span class="log-base">3</span>log 27 &minus; <span class="log-base">7</span>log 7 adalah...`,
+                options: [`5`, `6`, `7`, `8`, `9`],
+                answer: 1, // B
+                explanation: `<span class="log-base">2</span>log 16 = 4, <span class="log-base">3</span>log 27 = 3, dan <span class="log-base">7</span>log 7 = 1. Jadi, 4 + 3 &minus; 1 = 6.`
+            },
+            {
+                q: `Nilai dari <strong>log 1000 + log 10 &minus; log 1</strong> adalah...`,
+                options: [`2`, `3`, `4`, `5`, `10`],
+                answer: 2, // C
+                explanation: `Basis tidak ditulis berarti basis 10. log 1000 = 3, log 10 = 1, dan log 1 = 0. Maka 3 + 1 &minus; 0 = 4.`
+            },
+            {
+                q: `Hasil dari <span class="log-base">3</span>log 54 &minus; <span class="log-base">3</span>log 2 adalah...`,
+                options: [`2`, `3`, `4`, `9`, `27`],
+                answer: 1, // B
+                explanation: `Gunakan sifat pengurangan: <span class="log-base">3</span>log (54 / 2) = <span class="log-base">3</span>log 27 = <span class="log-base">3</span>log (3<sup>3</sup>) = 3.`
+            },
+            {
+                q: `Nilai dari <span class="log-base">2</span>log 12 + <span class="log-base">2</span>log 4 &minus; <span class="log-base">2</span>log 3 adalah...`,
+                options: [`2`, `3`, `4`, `8`, `16`],
+                answer: 2, // C
+                explanation: `Gabungkan numerus dengan basis 2: <span class="log-base">2</span>log ((12 &times; 4) / 3) = <span class="log-base">2</span>log (48 / 3) = <span class="log-base">2</span>log 16 = 4.`
+            },
+            {
+                q: `Nilai dari <span class="log-base">8</span>log 32 adalah...`,
+                options: [
+                    `<span class="frac"><span>2</span><span>3</span></span>`,
+                    `<span class="frac"><span>3</span><span>2</span></span>`,
+                    `<span class="frac"><span>3</span><span>5</span></span>`,
+                    `<span class="frac"><span>5</span><span>3</span></span>`,
+                    `4`
+                ],
+                answer: 3, // D
+                explanation: `Ubah basis dan numerus ke bilangan pokok 2: <span class="log-base">2<sup>3</sup></span>log (2<sup>5</sup>) = <span class="frac"><span>5</span><span>3</span></span> &middot; <span class="log-base">2</span>log 2 = <span class="frac"><span>5</span><span>3</span></span>.`
+            },
+            {
+                q: `Hasil dari <span class="log-base">2</span>log 5 &middot; <span class="log-base">5</span>log 7 &middot; <span class="log-base">7</span>log 8 adalah...`,
+                options: [`1`, `2`, `3`, `4`, `8`],
+                answer: 2, // C
+                explanation: `Gunakan sifat perkalian berantai: <span class="log-base">2</span>log 5 &middot; <span class="log-base">5</span>log 7 &middot; <span class="log-base">7</span>log 8 = <span class="log-base">2</span>log 8 = 3.`
+            },
+            {
+                q: `Nilai dari <strong>5<sup><span class="log-base">5</span>log 12</sup></strong> adalah...`,
+                options: [`5`, `12`, `17`, `25`, `60`],
+                answer: 1, // B
+                explanation: `Sesuai sifat eksponen logaritma a<sup><span class="log-base">a</span>log b</sup> = b, maka 5<sup><span class="log-base">5</span>log 12</sup> = 12.`
+            },
+            {
+                q: `Diketahui <strong>log 2 = 0,301</strong> dan <strong>log 3 = 0,477</strong>. Nilai dari <strong>log 6</strong> adalah...`,
+                options: [`0,143`, `0,176`, `0,778`, `0,903`, `1,431`],
+                answer: 2, // C
+                explanation: `log 6 = log (2 &times; 3) = log 2 + log 3 = 0,301 + 0,477 = 0,778.`
+            },
+            {
+                q: `Jika <span class="log-base">2</span>log 3 = a, maka nilai dari <span class="log-base">2</span>log 18 adalah...`,
+                options: [`a + 1`, `2a + 1`, `a + 2`, `2a`, `3a`],
+                answer: 1, // B
+                explanation: `<span class="log-base">2</span>log 18 = <span class="log-base">2</span>log (3<sup>2</sup> &times; 2) = 2(<span class="log-base">2</span>log 3) + <span class="log-base">2</span>log 2 = 2a + 1.`
+            },
+            {
+                q: `Nilai dari <span class="log-base">2</span>log <span class="frac"><span>1</span><span>8</span></span> + <span class="log-base">3</span>log <span class="frac"><span>1</span><span>9</span></span> adalah...`,
+                options: [`-5`, `-1`, `1`, `5`, `6`],
+                answer: 0, // A
+                explanation: `<span class="log-base">2</span>log (2<sup>-3</sup>) + <span class="log-base">3</span>log (3<sup>-2</sup>) = -3 + (-2) = -5.`
+            },
+            {
+                q: `Hasil dari <span class="log-base">25</span>log 5 + <span class="log-base">16</span>log 2 adalah...`,
+                options: [
+                    `<span class="frac"><span>1</span><span>4</span></span>`,
+                    `<span class="frac"><span>1</span><span>2</span></span>`,
+                    `<span class="frac"><span>3</span><span>4</span></span>`,
+                    `1`,
+                    `<span class="frac"><span>5</span><span>4</span></span>`
+                ],
+                answer: 2, // C
+                explanation: `<span class="log-base">5<sup>2</sup></span>log (5<sup>1</sup>) + <span class="log-base">2<sup>4</sup></span>log (2<sup>1</sup>) = <span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>4</span></span> = <span class="frac"><span>3</span><span>4</span></span>.`
+            },
+            {
+                q: `Jika <span class="log-base">3</span>log 5 = x dan <span class="log-base">5</span>log 7 = y, maka nilai dari <span class="log-base">3</span>log 35 adalah...`,
+                options: [`x + y`, `xy`, `x + xy`, `y + xy`, `x &minus; y`],
+                answer: 2, // C
+                explanation: `<span class="log-base">3</span>log 35 = <span class="log-base">3</span>log 5 + <span class="log-base">3</span>log 7. Karena <span class="log-base">3</span>log 7 = <span class="log-base">3</span>log 5 &middot; <span class="log-base">5</span>log 7 = xy, maka hasilnya x + xy.`
+            },
+            {
+                q: `Nilai <em>x</em> yang memenuhi persamaan <span class="log-base">2</span>log (x &minus; 3) = 4 adalah...`,
+                options: [`7`, `11`, `13`, `16`, `19`],
+                answer: 4, // E
+                explanation: `Ubah ke bentuk pangkat: x &minus; 3 = 2<sup>4</sup> &rArr; x &minus; 3 = 16 &rArr; x = 16 + 3 = 19.`
+            }
+        ];
+
+        // --- 3. STATE APLIKASI ---
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let isQuizSubmitted = false;
+        let currentQuestionIndex = 0;
+        let quizViewMode = 'single'; // 'single' atau 'all'
+        let lastQuizScore = null;
+        let selectedMoodText = '';
+        let allAccordionsOpen = false;
+
+        // --- 4. FUNGSI NAVIGASI TAB ---
+        function switchTab(tabId) {
+            // Sembunyikan semua tab
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Reset tombol nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-pinkPrimary', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-pinkBg', 'text-pinkDark');
+            });
+
+            // Aktifkan tab & tombol terpilih
+            const targetTab = document.getElementById('tab-' + tabId);
+            const targetBtn = document.getElementById('btn-' + tabId);
+            if (targetTab) targetTab.classList.add('active');
+            if (targetBtn) {
+                targetBtn.classList.remove('bg-pinkBg', 'text-pinkDark');
+                targetBtn.classList.add('bg-pinkPrimary', 'text-white', 'shadow-sm');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 5. FUNGSI MATERI (ACCORDION 8 SIFAT) ---
+        function renderSifatCards() {
+            const container = document.getElementById('sifat-container');
+            if (!container) return;
+
+            container.innerHTML = sifatLogaritma.map((item, idx) => `
+                <div class="accordion-item rounded-2xl border border-pinkBorder bg-pinkBg/40 overflow-hidden transition-all" id="acc-item-${idx}">
+                    <button type="button" onclick="toggleAccordion(${idx})" class="w-full p-4 text-left flex items-center justify-between gap-3 hover:bg-pinkSoft/50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-xl bg-pinkPrimary text-white font-bold text-xs flex items-center justify-center shrink-0">${item.no}</span>
+                            <div>
+                                <div class="text-xs font-semibold text-gray-500">${item.judul}</div>
+                                <div class="math-box text-sm sm:text-base text-pinkDeep mt-0.5">${item.rumus}</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-pinkPrimary text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-body px-4 bg-white">
+                        <div class="py-3.5 border-t border-pinkBorder/60 space-y-2 text-xs sm:text-sm">
+                            <p class="text-gray-600 leading-relaxed">${item.penjelasan}</p>
+                            <div class="p-2.5 rounded-xl bg-pinkBg border border-pinkBorder/70">
+                                <span class="font-bold text-pinkDeep text-xs block mb-0.5">Contoh:</span>
+                                <span class="math-box text-gray-800">${item.contoh}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccordion(idx) {
+            const item = document.getElementById('acc-item-' + idx);
+            if (item) item.classList.toggle('open');
+        }
+
+        function toggleAllAccordions() {
+            allAccordionsOpen = !allAccordionsOpen;
+            const items = document.querySelectorAll('.accordion-item');
+            items.forEach(item => {
+                if (allAccordionsOpen) item.classList.add('open');
+                else item.classList.remove('open');
+            });
+            const btn = document.getElementById('btn-toggle-all');
+            if (btn) btn.textContent = allAccordionsOpen ? 'Tutup Semua Kartu' : 'Buka Semua Kartu';
+        }
+
+        // --- 6. FUNGSI CONTOH SOAL ---
+        function togglePembahasan(id, btn) {
+            const box = document.getElementById(id);
+            if (!box) return;
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                box.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> <span>Sembunyikan Pembahasan</span>`;
+            } else {
+                box.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye"></i> <span>Lihat Pembahasan</span>`;
+            }
+        }
+
+        // --- 7. FUNGSI KUIS INTERAKTIF (15 SOAL) ---
+        function renderQuizNavigation() {
+            const grid = document.getElementById('quiz-number-grid');
+            if (!grid) return;
+
+            grid.innerHTML = quizQuestions.map((q, idx) => {
+                let btnClass = 'bg-pinkBg text-pinkDark border-pinkBorder hover:bg-pinkSoft';
+                
+                if (isQuizSubmitted) {
+                    if (userAnswers[idx] === q.answer) {
+                        btnClass = 'bg-emerald-500 text-white border-emerald-600';
+                    } else {
+                        btnClass = 'bg-rose-500 text-white border-rose-600';
+                    }
+                } else if (userAnswers[idx] !== null) {
+                    btnClass = 'bg-pinkPrimary text-white border-pinkPrimary';
+                }
+
+                const activeRing = (quizViewMode === 'single' && currentQuestionIndex === idx)
+                    ? 'ring-2 ring-pinkDeep ring-offset-1 scale-105'
+                    : '';
+
+                return `
+                    <button type="button" onclick="jumpToQuestion(${idx})" class="h-8 rounded-lg border text-xs font-bold transition-all ${btnClass} ${activeRing}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const badge = document.getElementById('progress-badge');
+            if (badge) badge.textContent = `Terjawab: ${answeredCount} / ${quizQuestions.length}`;
+        }
+
+        function renderQuizQuestions() {
+            const container = document.getElementById('quiz-questions-container');
+            if (!container) return;
+
+            const indicesToRender = quizViewMode === 'single'
+                ? [currentQuestionIndex]
+                : quizQuestions.map((_, i) => i);
+
+            const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+
+            container.innerHTML = indicesToRender.map(idx => {
+                const q = quizQuestions[idx];
+                const userAns = userAnswers[idx];
+
+                const optionsHtml = q.options.map((opt, optIdx) => {
+                    const isChecked = userAns === optIdx ? 'checked' : '';
+                    const isDisabled = isQuizSubmitted ? 'disabled' : '';
+                    
+                    let extraStyle = 'bg-white border-pinkBorder hover:bg-pinkBg/70';
+                    let badgeStyle = 'bg-pinkBg text-pinkDeep border-pinkBorder';
+
+                    if (isQuizSubmitted) {
+                        if (optIdx === q.answer) {
+                            extraStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                            badgeStyle = 'bg-emerald-500 text-white border-emerald-500';
+                        } else if (userAns === optIdx && userAns !== q.answer) {
+                            extraStyle = 'bg-rose-50 border-rose-500 text-rose-900';
+                            badgeStyle = 'bg-rose-500 text-white border-rose-500';
+                        } else {
+                            extraStyle = 'bg-gray-50 border-gray-200 opacity-70';
+                        }
+                    }
+
+                    return `
+                        <div>
+                            <input type="radio" name="q-${idx}" id="q-${idx}-opt-${optIdx}" class="option-input hidden" ${isChecked} ${isDisabled} onchange="selectAnswer(${idx}, ${optIdx})">
+                            <label for="q-${idx}-opt-${optIdx}" class="option-label flex items-center gap-3 p-3.5 rounded-2xl border-2 cursor-pointer ${extraStyle}">
+                                <span class="option-badge w-7 h-7 rounded-xl border font-bold text-xs flex items-center justify-center shrink-0 ${badgeStyle}">
+                                    ${optionLetters[optIdx]}
+                                </span>
+                                <span class="math-box text-sm sm:text-base">${opt}</span>
+                            </label>
+                        </div>
+                    `;
+                }).join('');
+
+                const feedbackHtml = isQuizSubmitted ? `
+                    <div class="mt-4 p-4 rounded-2xl ${userAns === q.answer ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-200'} text-xs sm:text-sm space-y-1">
+                        <div class="font-bold ${userAns === q.answer ? 'text-emerald-700' : 'text-amber-800'}">
+                            ${userAns === q.answer ? '✅ Jawaban Kamu Benar!' : `❌ Jawaban Kurang Tepat (Kunci: ${optionLetters[q.answer]})`}
+                        </div>
+                        <p class="text-gray-700 leading-relaxed"><strong>Pembahasan:</strong> ${q.explanation}</p>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="bg-white rounded-3xl p-6 border-2 border-pinkBorder shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-xl bg-pinkSoft text-pinkDeep text-xs font-bold">Soal No. ${idx + 1} dari ${quizQuestions.length}</span>
+                            ${userAns !== null && !isQuizSubmitted ? '<span class="text-xs text-emerald-600 font-semibold"><i class="fa-solid fa-check"></i> Terjawab</span>' : ''}
+                        </div>
+                        <div class="text-base sm:text-lg font-medium text-textMain leading-relaxed">
+                            ${q.q}
+                        </div>
+                        <div class="grid grid-cols-1 gap-2.5">
+                            ${optionsHtml}
+                        </div>
+                        ${feedbackHtml}
+                    </div>
+                `;
+            }).join('');
+
+            // Update tombol prev/next pada mode single
+            const singleNav = document.getElementById('single-nav-controls');
+            if (singleNav) {
+                if (quizViewMode === 'single') {
+                    singleNav.classList.remove('hidden');
+                    document.getElementById('btn-prev-q').disabled = currentQuestionIndex === 0;
+                    document.getElementById('btn-next-q').disabled = currentQuestionIndex === quizQuestions.length - 1;
+                } else {
+                    singleNav.classList.add('hidden');
+                }
+            }
+        }
+
+        function selectAnswer(qIdx, optIdx) {
+            if (isQuizSubmitted) return;
+            userAnswers[qIdx] = optIdx;
+            renderQuizNavigation();
+            if (quizViewMode === 'single') {
+                renderQuizQuestions();
+            }
+        }
+
+        function setQuizViewMode(mode) {
+            quizViewMode = mode;
+            const btnSingle = document.getElementById('mode-single');
+            const btnAll = document.getElementById('mode-all');
+            if (mode === 'single') {
+                btnSingle.classList.add('bg-pinkPrimary', 'text-white');
+                btnSingle.classList.remove('text-pinkDark');
+                btnAll.classList.remove('bg-pinkPrimary', 'text-white');
+                btnAll.classList.add('text-pinkDark');
+            } else {
+                btnAll.classList.add('bg-pinkPrimary', 'text-white');
+                btnAll.classList.remove('text-pinkDark');
+                btnSingle.classList.remove('bg-pinkPrimary', 'text-white');
+                btnSingle.classList.add('text-pinkDark');
+            }
+            renderQuizNavigation();
+            renderQuizQuestions();
+        }
+
+        function jumpToQuestion(idx) {
+            currentQuestionIndex = idx;
+            if (quizViewMode !== 'single') {
+                setQuizViewMode('single');
+            } else {
+                renderQuizNavigation();
+                renderQuizQuestions();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuizNavigation();
+                renderQuizQuestions();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuizNavigation();
+                renderQuizQuestions();
+            }
+        }
+
+        function submitQuiz() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0 && !isQuizSubmitted) {
+                showToast(`Masih ada ${unanswered} soal yang belum dijawab. Yuk lengkapi dulu atau klik sekali lagi jika yakin ingin mengumpulkan!`);
+                // Izinkan klik kedua kali untuk langsung submit meski belum lengkap
+                const btn = document.getElementById('btn-submit-quiz');
+                if (!btn.dataset.warned) {
+                    btn.dataset.warned = 'true';
+                    return;
+                }
+            }
+
+            isQuizSubmitted = true;
+            let correctCount = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) correctCount++;
+            });
+
+            const score = Math.round((correctCount / quizQuestions.length) * 100);
+            lastQuizScore = `${score} (Benar ${correctCount}/15)`;
+
+            // Tampilkan panel hasil
+            const panel = document.getElementById('quiz-result-panel');
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-correct').textContent = `${correctCount} / 15`;
+
+            let emoji = '🌟';
+            let msg = '';
+            if (score >= 85) {
+                emoji = '🏆';
+                msg = 'Luar biasa! Kamu sudah sangat menguasai konsep dan sifat-sifat logaritma dengan sangat baik!';
+            } else if (score >= 70) {
+                emoji = '🎉';
+                msg = 'Bagus sekali! Pemahamanmu sudah baik. Cek pembahasan pada soal yang keliru agar makin sempurna!';
+            } else {
+                emoji = '💪';
+                msg = 'Tetap semangat! Pelajari kembali sifat-sifat logaritma dan pembahasan di bawah ini, lalu coba ulangi kuisnya ya!';
+            }
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-message').textContent = msg;
+
+            panel.classList.remove('hidden');
+            document.getElementById('btn-submit-quiz').classList.add('hidden');
+            document.getElementById('btn-reset-bottom').classList.remove('hidden');
+
+            // Otomatis ubah ke mode 'all' agar siswa mudah membaca semua pembahasan
+            setQuizViewMode('all');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            isQuizSubmitted = false;
+            currentQuestionIndex = 0;
+            const submitBtn = document.getElementById('btn-submit-quiz');
+            submitBtn.classList.remove('hidden');
+            delete submitBtn.dataset.warned;
+            document.getElementById('btn-reset-bottom').classList.add('hidden');
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            setQuizViewMode('single');
+            showToast('Kuis berhasil di-reset. Selamat mengerjakan kembali!');
+        }
+
+        // --- 8. FUNGSI REFLEKSI DIRI ---
+        function selectMood(btn, moodLabel) {
+            selectedMoodText = moodLabel;
+            document.querySelectorAll('.mood-btn').forEach(b => {
+                b.classList.remove('bg-pinkSoft', 'border-pinkPrimary', 'ring-2', 'ring-pinkPrimary');
+                b.classList.add('bg-pinkBg', 'border-pinkBorder');
+            });
+            btn.classList.remove('bg-pinkBg', 'border-pinkBorder');
+            btn.classList.add('bg-pinkSoft', 'border-pinkPrimary', 'ring-2', 'ring-pinkPrimary');
+        }
+
+        function generateReflectionSummary() {
+            const nama = document.getElementById('ref-nama').value.trim() || 'Siswa Hebat';
+            const kelas = document.getElementById('ref-kelas').value.trim() || '-';
+            const q1 = document.getElementById('ref-q1').value.trim();
+            const q2 = document.getElementById('ref-q2').value.trim();
+            const q3 = document.getElementById('ref-q3').value.trim();
+
+            if (!selectedMoodText || !q1 || !q2 || !q3) {
+                showToast('Mohon pilih perasaanmu dan lengkapi ketiga pertanyaan refleksi terlebih dahulu ya!');
+                return;
+            }
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            document.getElementById('summary-date').textContent = dateStr;
+            document.getElementById('sum-nama').textContent = nama;
+            document.getElementById('sum-kelas').textContent = kelas;
+            document.getElementById('sum-skor').textContent = lastQuizScore || 'Belum mengerjakan latihan';
+            document.getElementById('sum-mood').textContent = selectedMoodText;
+            document.getElementById('sum-q1').textContent = q1;
+            document.getElementById('sum-q2').textContent = q2;
+            document.getElementById('sum-q3').textContent = q3;
+
+            const card = document.getElementById('reflection-summary-card');
+            card.classList.remove('hidden');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('Kartu ringkasan refleksi berhasil dibuat!');
+        }
+
+        function copyReflectionText() {
+            const nama = document.getElementById('sum-nama').textContent;
+            const kelas = document.getElementById('sum-kelas').textContent;
+            const skor = document.getElementById('sum-skor').textContent;
+            const mood = document.getElementById('sum-mood').textContent;
+            const q1 = document.getElementById('sum-q1').textContent;
+            const q2 = document.getElementById('sum-q2').textContent;
+            const q3 = document.getElementById('sum-q3').textContent;
+
+            const text = `🌸 REFLEKSI BELAJAR LOGARITMA 🌸\nNama: ${nama} (${kelas})\nSkor Latihan: ${skor}\nPerasaan: ${mood}\n1. Sifat paling mudah: ${q1}\n2. Bagian menantang: ${q2}\n3. Kesimpulan: ${q3}`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            showToast('Teks ringkasan berhasil disalin ke clipboard!');
+        }
+
+        // --- 9. TOAST NOTIFICATION ---
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            const textEl = document.getElementById('toast-text');
+            if (!toast || !textEl) return;
+
+            textEl.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // --- INISIALISASI SAAT HALAMAN DIMUAT ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSifatCards();
+            renderQuizNavigation();
+            renderQuizQuestions();
+        });
+    </script>
+</body>
+</html>
